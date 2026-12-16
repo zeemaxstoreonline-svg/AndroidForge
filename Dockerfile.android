@@ -32,9 +32,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 
-# -----------------------------------------------------------------------------
 # 1. Base packages
-# -----------------------------------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
       curl wget unzip zip xz-utils ca-certificates \
       git git-lfs \
@@ -42,8 +40,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build clang \
       pkg-config libgtk-3-dev libglib2.0-dev \
       libmpv-dev libsecret-1-dev libayatana-appindicator3-dev \
-            openssh-client gnupg \
+      openssh-client gnupg \
     && rm -rf /var/lib/apt/lists/*
+
 
 
 # -----------------------------------------------------------------------------
